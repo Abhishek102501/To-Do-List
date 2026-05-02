@@ -1,187 +1,207 @@
-# Advanced To-Do Application
+# 🚀 Advanced AI-Powered To-Do Application
 
-A full-stack, modern To-Do application built with React (frontend) and Spring Boot (backend), featuring advanced functionality, performance optimizations, and modern UI/UX.
+A full-stack, modern **AI-powered To-Do application** built with React (frontend) and Spring Boot (backend), featuring intelligent task management, automation, and modern UI/UX.
+
+---
 
 ## 🚀 Features
 
 ### Core Features
-- ✅ User authentication (signup/login/logout)
-- ✅ Create, update, delete tasks
-- ✅ Mark tasks as completed/incomplete
-- ✅ Task priority levels (Low, Medium, High)
-- ✅ Due dates with reminders
-- ✅ Task categories/tags
-- ✅ Search and filter tasks
-- ✅ Drag-and-drop task reordering
+
+* ✅ User authentication (signup/login/logout)
+* ✅ Create, update, delete tasks
+* ✅ Mark tasks as completed/incomplete
+* ✅ Task priority levels (Low, Medium, High)
+* ✅ Due dates with reminders
+* ✅ Task categories/tags
+* ✅ Search and filter tasks
+* ✅ Drag-and-drop task reordering
+
+---
+
+### 🤖 AI-Powered Features (NEW 🔥)
+
+* 🧠 **Smart Task Breakdown**
+  Automatically generates subtasks from a task title
+
+* ⚡ **Auto Priority Detection**
+  Detects urgency using natural language
+
+* 🗣️ **Natural Language Task Input**
+  *“Meeting with client tomorrow at 5 PM”* → auto sets date & time
+
+* 🔔 **Intelligent Reminders**
+  Smart alerts based on deadlines and priority
+
+* 📊 **AI Productivity Insights**
+  Tracks performance and suggests improvements
+
+* 🧩 **Smart Tag & Category Suggestions**
+  Automatically suggests relevant tags
+
+---
 
 ### Advanced Features
-- 🔄 Real-time updates (WebSocket)
-- 🔔 Notifications/reminders system
-- 📊 Dashboard with analytics
-- 📱 PWA with offline support
-- 👥 Role-based access control
-- 📝 Activity history tracking
+
+* 🔄 Real-time updates (WebSocket)
+* 🔔 Notifications/reminders system
+* 📊 Dashboard with analytics
+* 📱 PWA with offline support
+* 👥 Role-based access control
+* 📝 Activity history tracking
+
+---
 
 ### Performance & UX
-- ⚡ Optimized API calls and caching
-- 🎨 Modern UI with Tailwind CSS
-- 🌙 Dark mode support
-- 📱 Responsive design
-- ⚡ Lazy loading and code splitting
-- 🎭 Smooth animations with Framer Motion
+
+* ⚡ Optimized API calls and caching
+* 🎨 Modern UI with Tailwind CSS
+* 🌙 Dark mode support
+* 📱 Responsive design
+* ⚡ Lazy loading and code splitting
+* 🎭 Smooth animations with Framer Motion
+
+---
 
 ## 🏗️ Architecture
 
 ### Frontend (React)
-- **Framework**: React 18 with functional components and hooks
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **State Management**: Redux Toolkit
-- **HTTP Client**: Axios
-- **Build Tool**: Vite
+
+* React 18 (Hooks + Functional Components)
+* Tailwind CSS
+* Redux Toolkit
+* Axios
+* Framer Motion
+* Vite
+
+---
 
 ### Backend (Spring Boot)
-- **Framework**: Spring Boot 3.x
-- **Database**: MySQL with JPA/Hibernate
-- **Authentication**: JWT
-- **Architecture**: Layered (Controller → Service → Repository)
-- **Documentation**: Swagger/OpenAPI
+
+* Spring Boot 3.x
+* MySQL + JPA/Hibernate
+* JWT Authentication
+* REST APIs
+* Swagger/OpenAPI
+
+---
+
+### 🤖 AI Integration
+
+* OpenAI API / Gemini API
+* NLP-based task processing
+* AI-driven automation layer
+
+---
 
 ## 📁 Project Structure
 
 ```
 todo-app/
-├── frontend/                 # React application
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/          # Page components
-│   │   ├── hooks/          # Custom React hooks
-│   │   ├── services/       # API services
-│   │   ├── store/          # Redux store
-│   │   ├── utils/          # Utility functions
-│   │   └── styles/         # Global styles
-│   ├── public/
-│   └── package.json
-├── backend/                 # Spring Boot application
-│   ├── src/main/java/
-│   │   └── com/todoapp/
-│   │       ├── controller/ # REST controllers
-│   │       ├── service/    # Business logic
-│   │       ├── repository/ # Data access
-│   │       ├── model/      # Entity models
-│   │       ├── dto/        # Data transfer objects
-│   │       ├── config/     # Configuration
-│   │       └── exception/  # Exception handling
-│   └── pom.xml
+├── frontend/
+├── backend/
 └── README.md
 ```
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+
-- Java 17+
-- MySQL 8.0+
-- Maven 3.6+
+
+* Node.js 18+
+* Java 17+
+* MySQL 8+
+
+---
 
 ### Backend Setup
-1. Navigate to backend directory:
-   ```bash
-   cd backend
-   ```
 
-2. Configure database in `application.yml`:
-   ```yaml
-   spring:
-     datasource:
-       url: jdbc:mysql://localhost:3306/todoapp
-       username: your_username
-       password: your_password
-   ```
+```bash
+cd backend
+mvn spring-boot:run
+```
 
-3. Run the application:
-   ```bash
-   mvn spring-boot:run
-   ```
+---
 
 ### Frontend Setup
-1. Navigate to frontend directory:
-   ```bash
-   cd frontend
-   ```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-3. Create `.env` file:
-   ```env
-   VITE_API_BASE_URL=http://localhost:8080/api
-   ```
-
-4. Start development server:
-   ```bash
-   npm run dev
-   ```
+---
 
 ## 🔧 Environment Variables
 
-### Frontend (.env)
+### Frontend
+
 ```env
 VITE_API_BASE_URL=http://localhost:8080/api
-VITE_APP_NAME=Advanced Todo App
-```
-
-### Backend (application.yml)
-```yaml
-app:
-  jwt:
-    secret: your-jwt-secret-key
-    expiration: 86400000
-```
-
-## 📚 API Documentation
-
-Once the backend is running, visit:
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- API Docs: http://localhost:8080/v3/api-docs
-
-## 🚀 Deployment
-
-### Frontend (Vercel)
-1. Connect your GitHub repository to Vercel
-2. Set environment variables in Vercel dashboard
-3. Deploy automatically on push to main branch
-
-### Backend (Render/AWS)
-1. Create a new web service
-2. Connect your repository
-3. Set environment variables
-4. Deploy
-
-## 🧪 Testing
-
-### Frontend
-```bash
-cd frontend
-npm run test
 ```
 
 ### Backend
+
+```yaml
+app:
+  jwt:
+    secret: your-secret-key
+```
+
+### 🤖 AI Keys (IMPORTANT)
+
+```env
+OPENAI_API_KEY=your_key
+GEMINI_API_KEY=your_key
+```
+
+---
+
+## 📚 API Documentation
+
+* Swagger UI: http://localhost:8080/swagger-ui.html
+
+---
+
+## 🚀 Deployment
+
+* Frontend: Vercel
+* Backend: Render / AWS
+
+---
+
+## 🧪 Testing
+
 ```bash
-cd backend
+npm run test
 mvn test
 ```
 
+---
+
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+Fork → Commit → Push → Pull Request
+
+---
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT License
+
+---
+
+## ⭐ Highlight
+
+This project is not just a To-Do app — it is an
+👉 **AI-driven productivity system** similar to modern tools like Notion AI.
+
+---
+
+## 👨‍💻 Author
+
+**Abhishek Dubey**
+
+---
