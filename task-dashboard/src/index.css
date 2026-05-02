@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  }
+  
+  .glass-card-hover {
+    @apply hover:bg-white/10 hover:border-white/20 hover:shadow-accent-purple/20 transition-all duration-300;
+  }
+  
+  .metric-card {
+    @apply glass-card glass-card-hover p-6 relative overflow-hidden;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-accent-purple/20 text-accent-purple border-l-4 border-accent-purple;
+  }
+  
+  .sidebar-item-inactive {
+    @apply text-gray-400 hover:text-white hover:bg-white/5;
+  }
+  
+  .task-row {
+    @apply flex items-center space-x-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-200;
+  }
+  
+  .priority-badge {
+    @apply px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .priority-high {
+    @apply bg-accent-red/20 text-accent-red;
+  }
+  
+  .priority-medium {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+  
+  .priority-low {
+    @apply bg-accent-teal/20 text-accent-teal;
+  }
+  
+  .status-badge {
+    @apply px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .status-todo {
+    @apply bg-gray-500/20 text-gray-400;
+  }
+  
+  .status-in-progress {
+    @apply bg-accent-blue/20 text-accent-blue;
+  }
+  
+  .status-done {
+    @apply bg-accent-teal/20 text-accent-teal;
+  }
+  
+  .filter-tab {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  
+  .filter-tab-active {
+    @apply bg-accent-purple text-white;
+  }
+  
+  .filter-tab-inactive {
+    @apply text-gray-400 hover:text-white hover:bg-white/10;
+  }
+  
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden bg-white/10;
+  }
+  
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+  }
+  
+  .activity-dot {
+    @apply w-2 h-2 rounded-full flex-shrink-0 mt-2;
+  }
+  
+  .insight-tile {
+    @apply glass-card p-4 text-center;
+  }
+  
+  .search-input {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-accent-purple/50 focus:bg-white/10 transition-all duration-200;
+  }
+  
+  .notification-badge {
+    @apply absolute -top-1 -right-1 w-3 h-3 bg-accent-red rounded-full;
+  }
+  
+  .avatar {
+    @apply w-10 h-10 rounded-full bg-accent-purple flex items-center justify-center text-white font-semibold text-sm;
+  }
+  
+  .profile-avatar {
+    @apply rounded-full border-2 border-white/20 shadow-lg hover:shadow-accent-purple/30 transition-all duration-300;
+  }
+  
+  .profile-avatar:hover {
+    @apply scale-105 border-accent-purple/50;
+  }
+  
+  .dropdown {
+    @apply absolute right-0 top-full mt-2 w-48 glass-card p-2 z-50;
+  }
+  
+  .dropdown-item {
+    @apply flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Fix for select dropdown visibility */
+  select, option {
+    background-color: #1a1a2e !important;
+    color: white !important;
+  }
+
+  /* ── Tooltip utility ─────────────────────────────────────────── */
+  .tooltip-btn {
+    @apply relative;
+  }
+
+  .tooltip-btn::after {
+    content: attr(data-tooltip);
+    @apply absolute z-50 whitespace-nowrap pointer-events-none
+           px-2 py-1 rounded-md text-xs font-medium
+           bg-gray-900 text-white border border-white/10
+           opacity-0 scale-95 transition-all duration-200;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* Arrow pointing down */
+  .tooltip-btn::before {
+    content: '';
+    @apply absolute z-50 pointer-events-none opacity-0 transition-all duration-200;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(17, 24, 39, 0.95);
+  }
+
+  .tooltip-btn:hover::after,
+  .tooltip-btn:hover::before {
+    @apply opacity-100;
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* Tooltip on the right side (for sidebar icons when collapsed) */
+  .tooltip-right::after {
+    bottom: auto;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  .tooltip-right::before {
+    bottom: auto;
+    left: calc(100% + 0px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-right-color: rgba(17, 24, 39, 0.95);
+  }
+
+  .tooltip-right:hover::after {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .tooltip-right:hover::before {
+    transform: translateY(-50%);
+  }
+}
